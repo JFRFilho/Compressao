@@ -74,3 +74,10 @@ html[data-theme="dark"]{color-scheme:dark;--bg:#0b1422;--surface:#121f31;--surfa
 [data-theme="dark"] .btn-download.over-limit:hover{background:#473721}
 [data-theme="dark"] .error-box{background:#35242c;border-color:#73434f;color:#ffb5bd}
 [data-theme="dark"] footer,[data-theme="dark"] .logo-badge{color:var(--muted)}
+.target-toggle{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.target-option{border:1px solid transparent;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .15s}
+.target-option:hover{color:var(--accent);border-color:var(--border)}
+.target-option.active{background:#e8f2ff;color:var(--accent);border-color:var(--accent)}
+[data-theme="dark"] .target-option{background:transparent;border-color:transparent}
+[data-theme="dark"] .target-option.active{background:#1b3555;border-color:#315579;color:var(--accent)}
+.hidden-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}

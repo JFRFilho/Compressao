@@ -1,6 +1,6 @@
 # CartZip — Compressão de arquivos
 
-Aplicação web em Python para comprimir PDFs, imagens e outros arquivos. A interface permite enviar um arquivo, acompanhar o processamento e baixar o resultado, com uma meta de saída de **1 MB**.
+Aplicação web em Python para comprimir PDFs, imagens e outros arquivos. A interface permite enviar um arquivo, acompanhar o processamento e baixar o resultado, com meta de saída de **4 MB** (padrão) ou **50 MB**, escolhida na interface.
 
 Também permite unir um ou vários PDFs, na ordem selecionada, sem aplicar compressão e sem meta de tamanho para o PDF unido.
 
@@ -61,7 +61,7 @@ Após alterar a interface, atualize o navegador com **Ctrl + F5** caso os estilo
 1. Escolha um arquivo ou arraste-o para a área de envio.
 2. Clique em **“Comprimir Arquivo”** e aguarde o processamento.
 3. Confira o tamanho original, o tamanho final e a redução obtida.
-4. Baixe o resultado. Quando a meta de 1 MB não for atingida, o aviso explica isso e o botão **“Baixar mesmo assim”** mostra o tamanho final.
+4. Baixe o resultado. Quando a meta escolhida não for atingida, o aviso explica isso e o botão **“Baixar mesmo assim”** mostra o tamanho final.
 
 Para unir PDFs, use a seção **Unir PDFs**, selecione um ou vários arquivos e clique em **Unir PDFs**. A lista mostra a ordem usada no documento final. Com um único PDF, o arquivo é copiado sem alterações.
 
@@ -84,7 +84,7 @@ A aplicação cria um ZIP com Deflate no nível máximo de compressão. A reduç
 ## Limites e comportamento
 
 - **Limite da requisição de envio:** 500 MB, incluindo os dados do formulário.
-- **Meta de saída:** 1 MB, calculado no código como 1.024 KB ou 1.048.576 bytes.
+- **Meta de saída:** 4 MB (padrão, 4.096 KB) ou 50 MB (51.200 KB), definidas em `TARGETS_KB`.
 - A meta é uma tentativa, e não uma garantia para todo arquivo.
 - Arquivos grandes, especialmente PDFs com muitas páginas, podem consumir bastante CPU e memória e levar vários minutos.
 - A interface exibe um indicador de processamento; não há progresso por página nem estimativa de tempo.
@@ -127,7 +127,7 @@ Compressao/
 
 ## Configurações principais
 
-Em `app.py`, `MAX_KB` define a meta de saída e `MAX_CONTENT_LENGTH` define o limite da requisição. Os textos e a barra de tamanho da interface também precisam ser atualizados caso a meta seja alterada.
+Em `app.py`, `TARGETS_KB` define as metas de saída (`MAX_KB` é a padrão) e `MAX_CONTENT_LENGTH` define o limite da requisição. Os textos e a barra de tamanho da interface também precisam ser atualizados caso a meta seja alterada.
 
 Em `compose.yaml`, o mapeamento `5000:5000` define a porta de acesso. No `Dockerfile`, o Gunicorn está configurado com dois workers, quatro threads por worker e timeout de 180 segundos. Esse timeout não representa um limite total garantido para cada compressão.
 

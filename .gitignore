@@ -5,3 +5,6 @@ uploads/
 *.pyo
 *.pyd
 *.log
+
+# Credenciais de acesso (nunca versionar)
+Acesso SSH.txt
